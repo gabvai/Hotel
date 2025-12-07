@@ -142,7 +142,6 @@ dotnet ef migrations add InitialCreate
 dotnet ef database update
 ```
 
-## 📝 Naudingos Komandos
 
 ### Peržiūrėti Vartotojus Duomenų Bazėje
 
@@ -169,7 +168,7 @@ dotnet ef database update
 dotnet ef migrations list
 ```
 
-## 🎯 Funkcionalumas
+## 🎯 Jau 5gyvendintas funkcionalumas!!!
 
 ### Registracija
 - Vartotojai gali užsiregistruoti per `/Paskyros/Registracija`
