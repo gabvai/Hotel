@@ -1,0 +1,68 @@
+@page
+@model HotelApp.Pages.Kambariai.RedaguotiModel
+<h2>Kambario redagavimas</h2>
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+	<div class="alert alert-error">@Model.ErrorMessage</div>
+}
+@if (!string.IsNullOrEmpty(Model.SuccessMessage))
+{
+	<div class="alert alert-success">@Model.SuccessMessage</div>
+}
+@if (Model.Room == null)
+{
+	<div class="alert alert-error">Kambarys nerastas.</div>
+	<a class="btn" asp-page="/Kambariai/Sarasas">Atgal</a>
+}
+else
+{
+	<form method="post" class="form">
+		<input type="hidden" asp-for="RoomId" />
+		<label>Pavadinimas
+			<input type="text" asp-for="Pavadinimas" required />
+			<span asp-validation-for="Pavadinimas" class="text-danger"></span>
+		</label>
+		<label>Aprašymas
+			<textarea asp-for="Aprasymas"></textarea>
+		</label>
+		<label>Kambario tipas
+			<select asp-for="TipasID" required>
+				<option value="">Pasirinkite tipą...</option>
+				@foreach (var tipas in Model.RoomTypes)
+				{
+					<option value="@tipas.Value">@tipas.Text</option>
+				}
+			</select>
+			<span asp-validation-for="TipasID" class="text-danger"></span>
+		</label>
+		<label>Kaina už naktį (€)
+			<input type="number" asp-for="KainaParai" step="0.01" min="0" required />
+			<span asp-validation-for="KainaParai" class="text-danger"></span>
+		</label>
+		<label>Vietų skaičius
+			<input type="number" asp-for="VietuSkaicius" min="1" required />
+			<span asp-validation-for="VietuSkaicius" class="text-danger"></span>
+		</label>
+		<label>Aukštas
+			<input type="number" asp-for="Aukstas" min="1" required />
+			<span asp-validation-for="Aukstas" class="text-danger"></span>
+		</label>
+		<label>
+			<input type="checkbox" asp-for="YraBalkonas" /> Balkonas
+		</label>
+		<label>Būsena
+			<select asp-for="Busena" required>
+				<option value="Laisvas">Laisvas</option>
+				<option value="Uzimtas">Užimtas</option>
+			</select>
+			<span asp-validation-for="Busena" class="text-danger"></span>
+		</label>
+		<div class="actions">
+			<button class="btn btn-primary" type="submit">Išsaugoti</button>
+			<a class="btn" asp-page="/Kambariai/Sarasas">Atgal</a>
+		</div>
+	</form>
+}
+
+
+

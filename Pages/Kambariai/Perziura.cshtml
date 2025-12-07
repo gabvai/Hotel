@@ -1,0 +1,156 @@
+@page
+@model HotelApp.Pages.Kambariai.PerziuraModel
+<h2>Kambario langas</h2>
+@if (Model.Room == null)
+{
+	<div class="alert alert-error">Kambarys nerastas.</div>
+	<a class="btn" asp-page="/Kambariai/Sarasas">Atgal</a>
+}
+else
+{
+	<div class="card">
+		<h3>@Model.Room.Name</h3>
+		<p>@Model.Room.Description</p>
+		<ul class="room-meta">
+			<li>Tipas: @Model.Room.Type</li>
+			<li>Maks. svečių: @Model.Room.MaxGuests</li>
+			<li>Kaina už naktį: @Model.Room.PricePerNight.ToString("0.00") €</li>
+			<li>@(Model.Room.HasBalcony ? "Su balkonu" : "Be balkono")</li>
+			<li>Aukštas: @Model.Room.Floor</li>
+			<li>Vietų skaičius: @Model.Room.VietuSkaicius</li>
+			<li>Būsena: @Model.Room.Busena</li>
+		</ul>
+	<h3>Atsiliepimai</h3>
+	<div class="reviews">
+		<div class="review">
+			<div class="review-header">
+				<div>
+					<strong>Jonas</strong> – ⭐⭐⭐⭐☆
+					<p>Švaru ir ramu.</p>
+				</div>
+				<div class="review-actions">
+					<button class="btn btn-small" type="button" data-open="edit-review-modal">Redaguoti</button>
+					<button class="btn btn-small" type="button" data-open="delete-review-modal">Ištrinti</button>
+				</div>
+			</div>
+		</div>
+		<div class="review">
+			<div class="review-header">
+				<div>
+					<strong>Ona</strong> – ⭐⭐⭐⭐⭐
+					<p>Puikus aptarnavimas.</p>
+				</div>
+				<div class="review-actions">
+					<button class="btn btn-small" type="button" data-open="edit-review-modal">Redaguoti</button>
+					<button class="btn btn-small" type="button" data-open="delete-review-modal">Ištrinti</button>
+				</div>
+			</div>
+		</div>
+		<div class="actions">
+			<button class="btn btn-primary" type="button" data-open="review-modal">Pridėti atsiliepimą</button>
+		</div>
+	</div>
+		<div class="actions">
+			@if (HttpContext.IsDarbuotojas())
+			{
+				<a class="btn btn-primary" asp-page="/Kambariai/Redaguoti" asp-route-id="@Model.RoomId">Redaguoti</a>
+				<form method="post" asp-page="/Kambariai/Istrinti" asp-route-id="@Model.RoomId" style="display: inline;" onsubmit="return confirm('Ar tikrai norite ištrinti šį kambarį?');">
+					<button type="submit" class="btn" style="background: #dc2626; color: white;">Ištrinti kambarį</button>
+				</form>
+			}
+			<a class="btn" asp-page="/Kambariai/Sarasas">Atgal</a>
+		</div>
+	</div>
+}
+
+<div id="delete-modal" class="modal hidden">
+	<div class="modal-body">
+		<h3>Pašalinti kambarį?</h3>
+		<p>Šis veiksmas yra tik prototipe ir neatlieka šalinimo.</p>
+		<div class="actions">
+			<button class="btn btn-primary" type="button" data-close="delete-modal">Taip</button>
+			<button class="btn" type="button" data-close="delete-modal">Ne</button>
+		</div>
+	</div>
+</div>
+
+<div id="review-modal" class="modal hidden">
+	<div class="modal-body">
+		<h3>Naujas atsiliepimas</h3>
+		<form class="form">
+			<label>Vardas
+				<input type="text" placeholder="vardas" />
+			</label>
+			<label>Kriterijus
+				<select>
+					<option>Švara</option>
+					<option>Aptarnavimas</option>
+					<option>Patogumai</option>
+				</select>
+			</label>
+			<label>Balas (1-5)
+				<input type="number" min="1" max="5" value="5" />
+			</label>
+			<label>Komentaras
+				<textarea placeholder="komentaras"></textarea>
+			</label>
+			<label>Nuotraukos URL
+				<input type="url" placeholder="https://..." />
+			</label>
+			<label>Data
+				<input type="date" />
+			</label>
+			<div class="actions">
+				<button class="btn btn-primary" type="button" data-close="review-modal">Išsaugoti</button>
+				<button class="btn" type="button" data-close="review-modal">Uždaryti</button>
+			</div>
+		</form>
+	</div>
+</div>
+
+<div id="edit-review-modal" class="modal hidden">
+	<div class="modal-body">
+		<h3>Redaguoti atsiliepimą</h3>
+		<form class="form">
+			<label>Vardas
+				<input type="text" value="Jonas" />
+			</label>
+			<label>Kriterijus
+				<select>
+					<option>Švara</option>
+					<option>Aptarnavimas</option>
+					<option>Patogumai</option>
+				</select>
+			</label>
+			<label>Balas (1-5)
+				<input type="number" min="1" max="5" value="4" />
+			</label>
+			<label>Komentaras
+				<textarea>Švaru ir ramu.</textarea>
+			</label>
+			<label>Nuotraukos URL
+				<input type="url" placeholder="https://..." />
+			</label>
+			<label>Data
+				<input type="date" />
+			</label>
+			<div class="actions">
+				<button class="btn btn-primary" type="button" data-close="edit-review-modal">Išsaugoti</button>
+				<button class="btn" type="button" data-close="edit-review-modal">Uždaryti</button>
+			</div>
+		</form>
+	</div>
+</div>
+
+<div id="delete-review-modal" class="modal hidden">
+	<div class="modal-body">
+		<h3>Ištrinti atsiliepimą?</h3>
+		<p>Šis veiksmas yra tik prototipe ir neatlieka šalinimo.</p>
+		<div class="actions">
+			<button class="btn btn-primary" type="button" data-close="delete-review-modal">Taip</button>
+			<button class="btn" type="button" data-close="delete-review-modal">Ne</button>
+		</div>
+	</div>
+</div>
+
+

@@ -1,0 +1,24 @@
+@page
+@model HotelApp.Pages.Paskyros.PrisijungtiModel
+<h2>Prisijungimas</h2>
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+	<div class="alert alert-error">@Model.ErrorMessage</div>
+}
+<form method="post" class="form">
+	<label>El. paštas
+		<input type="email" asp-for="ElPastas" placeholder="el. paštas" required />
+		<span asp-validation-for="ElPastas" class="text-danger"></span>
+	</label>
+	<label>Slaptažodis
+		<input type="password" asp-for="Slaptazodis" placeholder="slaptažodis" required />
+		<span asp-validation-for="Slaptazodis" class="text-danger"></span>
+	</label>
+	<div class="actions">
+		<button class="btn btn-primary" type="submit">Prisijungti</button>
+		<a class="btn" asp-page="/Index">Atgal</a>
+	</div>
+</form>
+
+
+

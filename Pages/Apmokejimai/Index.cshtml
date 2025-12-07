@@ -1,0 +1,91 @@
+@page
+@model HotelApp.Pages.Apmokejimai.IndexModel
+<div class="list-header">
+	<h2>Apmokėjimų informacija</h2>
+</div>
+<div class="card">
+	<table class="table">
+		<thead>
+			<tr>
+				<th>Data</th>
+				<th>Suma</th>
+				<th>Apmokėjimo būsena</th>
+				<th>StripeID</th>
+				<th>SąskaitosKodas</th>
+				<th></th>
+				<th></th>
+				<th></th>
+				<th></th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td>2025-12-01</td>
+				<td>119.98 €</td>
+				<td>Apmokėtas</td>
+				<td>pi_12345</td>
+				<td>INV-2025-0001</td>
+				<td><a class="btn btn-primary btn-small" asp-page="/Apmokejimai/Perziureti">Peržiūrėti</a></td>
+				<td><a class="btn btn-small" asp-page="/Apmokejimai/Redaguoti">Redaguoti</a></td>
+				<td><button class="btn btn-small" type="button" data-open="delete-payment-1">Šalinti</button></td>
+				<td><button class="btn btn-small" type="button" data-open="info-1">Info</button></td>
+			</tr>
+			<tr>
+				<td>2026-01-10</td>
+				<td>219.98 €</td>
+				<td>Neapmokėtas</td>
+				<td>pi_67890</td>
+				<td>INV-2026-0002</td>
+				<td><a class="btn btn-primary btn-small" asp-page="/Apmokejimai/Perziureti">Peržiūrėti</a></td>
+				<td><a class="btn btn-small" asp-page="/Apmokejimai/Redaguoti">Redaguoti</a></td>
+				<td><button class="btn btn-small" type="button" data-open="delete-payment-2">Šalinti</button></td>
+				<td><button class="btn btn-small" type="button" data-open="info-2">Info</button></td>
+			</tr>
+		</tbody>
+	</table>
+</div>
+
+<div id="info-1" class="modal hidden">
+	<div class="modal-body">
+		<h3>Mokėjimo informacija</h3>
+		<p>Apmokėtas kambarys Standartinis 2025-12-01 – 2025-12-03.</p>
+		<div class="actions">
+			<button class="btn btn-primary" type="button" data-close="info-1">Gerai</button>
+		</div>
+	</div>
+</div>
+
+<div id="info-2" class="modal hidden">
+	<div class="modal-body">
+		<h3>Mokėjimo informacija</h3>
+		<p>Mokėjimas priskirtas kambariui Liuksas 2026-01-10 – 2026-01-12.</p>
+		<div class="actions">
+			<button class="btn btn-primary" type="button" data-close="info-2">Gerai</button>
+		</div>
+	</div>
+</div>
+
+<div id="delete-payment-1" class="modal hidden">
+	<div class="modal-body">
+		<h3>Šalinti apmokėjimą?</h3>
+		<p>Šis veiksmas yra tik prototipe ir neatlieka šalinimo.</p>
+		<div class="actions">
+			<button class="btn btn-primary" type="button" data-close="delete-payment-1">Taip</button>
+			<button class="btn" type="button" data-close="delete-payment-1">Ne</button>
+		</div>
+	</div>
+</div>
+
+<div id="delete-payment-2" class="modal hidden">
+	<div class="modal-body">
+		<h3>Šalinti apmokėjimą?</h3>
+		<p>Šis veiksmas yra tik prototipe ir neatlieka šalinimo.</p>
+		<div class="actions">
+			<button class="btn btn-primary" type="button" data-close="delete-payment-2">Taip</button>
+			<button class="btn" type="button" data-close="delete-payment-2">Ne</button>
+		</div>
+	</div>
+</div>
+
+
+

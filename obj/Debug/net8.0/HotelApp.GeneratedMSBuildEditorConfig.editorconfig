@@ -1,0 +1,101 @@
+is_global = true
+build_property.TargetFramework = net8.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = HotelApp
+build_property.RootNamespace = HotelApp
+build_property.ProjectDir = C:\Users\gabri\OneDrive\Documents\KTU5\Projektas\HotelApp\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 8.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = C:\Users\gabri\OneDrive\Documents\KTU5\Projektas\HotelApp
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 8.0
+build_property.EnableCodeStyleSeverity = 
+
+[C:/Users/gabri/OneDrive/Documents/KTU5/Projektas/HotelApp/Pages/Apmokejimai/Apmoketi.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQXBtb2tlamltYWlcQXBtb2tldGkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/gabri/OneDrive/Documents/KTU5/Projektas/HotelApp/Pages/Apmokejimai/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQXBtb2tlamltYWlcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/gabri/OneDrive/Documents/KTU5/Projektas/HotelApp/Pages/Apmokejimai/Perziureti.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQXBtb2tlamltYWlcUGVyeml1cmV0aS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/gabri/OneDrive/Documents/KTU5/Projektas/HotelApp/Pages/Apmokejimai/Redaguoti.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQXBtb2tlamltYWlcUmVkYWd1b3RpLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/gabri/OneDrive/Documents/KTU5/Projektas/HotelApp/Pages/Atsiliepimai/Ataskaita.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQXRzaWxpZXBpbWFpXEF0YXNrYWl0YS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/gabri/OneDrive/Documents/KTU5/Projektas/HotelApp/Pages/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/gabri/OneDrive/Documents/KTU5/Projektas/HotelApp/Pages/Kambariai/Istrinti.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcS2FtYmFyaWFpXElzdHJpbnRpLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/gabri/OneDrive/Documents/KTU5/Projektas/HotelApp/Pages/Kambariai/Kurti.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcS2FtYmFyaWFpXEt1cnRpLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/gabri/OneDrive/Documents/KTU5/Projektas/HotelApp/Pages/Kambariai/Perziura.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcS2FtYmFyaWFpXFBlcnppdXJhLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/gabri/OneDrive/Documents/KTU5/Projektas/HotelApp/Pages/Kambariai/Redaguoti.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcS2FtYmFyaWFpXFJlZGFndW90aS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/gabri/OneDrive/Documents/KTU5/Projektas/HotelApp/Pages/Kambariai/Sarasas.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcS2FtYmFyaWFpXFNhcmFzYXMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/gabri/OneDrive/Documents/KTU5/Projektas/HotelApp/Pages/Paskyros/Atsijungti.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUGFza3lyb3NcQXRzaWp1bmd0aS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/gabri/OneDrive/Documents/KTU5/Projektas/HotelApp/Pages/Paskyros/Prisijungti.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUGFza3lyb3NcUHJpc2lqdW5ndGkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/gabri/OneDrive/Documents/KTU5/Projektas/HotelApp/Pages/Paskyros/Registracija.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUGFza3lyb3NcUmVnaXN0cmFjaWphLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/gabri/OneDrive/Documents/KTU5/Projektas/HotelApp/Pages/Rezervacijos/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUmV6ZXJ2YWNpam9zXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/gabri/OneDrive/Documents/KTU5/Projektas/HotelApp/Pages/Rezervacijos/Redaguoti.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUmV6ZXJ2YWNpam9zXFJlZGFndW90aS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/gabri/OneDrive/Documents/KTU5/Projektas/HotelApp/Pages/Rezervacijos/Uzsakyti.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUmV6ZXJ2YWNpam9zXFV6c2FreXRpLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/gabri/OneDrive/Documents/KTU5/Projektas/HotelApp/Pages/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/gabri/OneDrive/Documents/KTU5/Projektas/HotelApp/Pages/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/gabri/OneDrive/Documents/KTU5/Projektas/HotelApp/Pages/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 

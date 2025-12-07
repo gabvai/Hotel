@@ -1,0 +1,48 @@
+@page
+@model HotelApp.Pages.Paskyros.RegistracijaModel
+<h2>Registracija</h2>
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+	<div class="alert alert-error">@Model.ErrorMessage</div>
+}
+@if (!string.IsNullOrEmpty(Model.SuccessMessage))
+{
+	<div class="alert alert-success">@Model.SuccessMessage</div>
+}
+<form method="post" class="form">
+	<label>Vardas
+		<input type="text" asp-for="Vardas" placeholder="vardas" required />
+		<span asp-validation-for="Vardas" class="text-danger"></span>
+	</label>
+	<label>Pavardė
+		<input type="text" asp-for="Pavarde" placeholder="pavardė" required />
+		<span asp-validation-for="Pavarde" class="text-danger"></span>
+	</label>
+	<label>Gimimo data
+		<input type="date" asp-for="GimimoData" />
+	</label>
+	<label>El. paštas
+		<input type="email" asp-for="ElPastas" placeholder="el. paštas" required />
+		<span asp-validation-for="ElPastas" class="text-danger"></span>
+	</label>
+	<label>Slaptažodis
+		<input type="password" asp-for="Slaptazodis" placeholder="slaptažodis" required />
+		<span asp-validation-for="Slaptazodis" class="text-danger"></span>
+	</label>
+	<label>Naudotojo tipas
+		<select asp-for="NaudotojoTipas" required>
+			<option value="">Pasirinkite...</option>
+			<option value="Klientas">Klientas</option>
+			<option value="Darbuotojas">Darbuotojas</option>
+			<option value="Administratorius">Administratorius</option>
+		</select>
+		<span asp-validation-for="NaudotojoTipas" class="text-danger"></span>
+	</label>
+	<div class="actions">
+		<button class="btn btn-primary" type="submit">Registruotis</button>
+		<a class="btn" asp-page="/Index">Atgal</a>
+	</div>
+</form>
+
+
+

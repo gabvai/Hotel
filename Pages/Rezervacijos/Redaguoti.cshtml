@@ -1,0 +1,31 @@
+@page
+@model HotelApp.Pages.Rezervacijos.RedaguotiModel
+<h2>Rezervacijos redagavimas</h2>
+<form class="form">
+	<label>Rezervacijos Nr.
+		<input type="text" value="RZV-001" />
+	</label>
+	<label>Kambarys
+		<select>
+			<option>Standartinis</option>
+			<option>Liuksas</option>
+			<option>Šeimyninis</option>
+		</select>
+	</label>
+	<label>Vardas
+		<input type="text" value="Jonas" />
+	</label>
+	<label>Atvykimas
+		<input type="date" value="2025-12-01" />
+	</label>
+	<label>Išvykimas
+		<input type="date" value="2025-12-03" />
+	</label>
+	<div class="actions">
+		<button class="btn btn-primary" type="button">Išsaugoti</button>
+		<a class="btn" asp-page="/Rezervacijos/Index">Atgal</a>
+	</div>
+</form>
+
+
+

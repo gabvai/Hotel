@@ -1,0 +1,38 @@
+@page
+@model HotelApp.Pages.Rezervacijos.UzsakytiModel
+<h2>Kambario užsakymas</h2>
+<form class="form">
+	<label>Kambarys
+		<select>
+			<option>Standartinis</option>
+			<option>Liuksas</option>
+			<option>Šeimyninis</option>
+		</select>
+	</label>
+	<label>Atvykimo data
+		<input type="date" />
+	</label>
+	<label>Išvykimo data
+		<input type="date" />
+	</label>
+	<label>Vardas
+		<input type="text" placeholder="vardas" />
+	</label>
+	<label>Pavardė
+		<input type="text" placeholder="pavardė" />
+	</label>
+	<label>El. paštas
+		<input type="email" placeholder="el. paštas" />
+	</label>
+	<label>Telefonas
+		<input type="tel" placeholder="telefonas" />
+	</label>
+	<label>Specialūs pageidavimai
+		<textarea placeholder="pvz. vaikų lovelė, alergijos"></textarea>
+	</label>
+	<div class="actions">
+		<button class="btn btn-primary" type="button">Užsakyti</button>
+		<a class="btn" asp-page="/Kambariai/Sarasas">Atgal</a>
+	</div>
+</form>
+

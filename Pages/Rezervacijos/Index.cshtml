@@ -1,0 +1,62 @@
+@page
+@model HotelApp.Pages.Rezervacijos.IndexModel
+<div class="list-header">
+	<h2>Rezervacijų sąrašas</h2>
+	<div class="actions">
+		<a class="btn btn-primary" asp-page="/Rezervacijos/Uzsakyti">Užsakyti kambarį</a>
+	</div>
+</div>
+<div class="card">
+	<table class="table">
+		<thead>
+			<tr>
+				<th>Nr.</th>
+				<th>Kambarys</th>
+				<th>Vardas</th>
+				<th>Atvykimas</th>
+				<th>Išvykimas</th>
+				<th>Kaina</th>
+				<th></th>
+				<th></th>
+				<th></th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td>RZV-001</td>
+				<td>Standartinis</td>
+				<td>Jonas</td>
+				<td>2025-12-01</td>
+				<td>2025-12-03</td>
+				<td>119.98 €</td>
+				<td><a class="btn btn-primary btn-small" asp-page="/Rezervacijos/Redaguoti">Redaguoti</a></td>
+				<td><a class="btn btn-small" asp-page="/Apmokejimai/Apmoketi">Apmokėti</a></td>
+				<td><button class="btn btn-small" type="button" data-open="cancel-reservation-modal">Atšaukti</button></td>
+			</tr>
+			<tr>
+				<td>RZV-002</td>
+				<td>Liuksas</td>
+				<td>Ona</td>
+				<td>2026-01-10</td>
+				<td>2026-01-12</td>
+				<td>219.98 €</td>
+				<td><a class="btn btn-primary btn-small" asp-page="/Rezervacijos/Redaguoti">Redaguoti</a></td>
+				<td><a class="btn btn-small" asp-page="/Apmokejimai/Apmoketi">Apmokėti</a></td>
+				<td><button class="btn btn-small" type="button" data-open="cancel-reservation-modal">Atšaukti</button></td>
+			</tr>
+		</tbody>
+	</table>
+</div>
+
+<div id="cancel-reservation-modal" class="modal hidden">
+	<div class="modal-body">
+		<h3>Atšaukti rezervaciją?</h3>
+		<p>Šis veiksmas yra tik prototipe ir neatlieka atšaukimų.</p>
+		<div class="actions">
+			<button class="btn btn-primary" type="button" data-close="cancel-reservation-modal">Taip</button>
+			<button class="btn" type="button" data-close="cancel-reservation-modal">Ne</button>
+		</div>
+	</div>
+</div>
+
+

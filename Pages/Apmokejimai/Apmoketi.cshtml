@@ -1,0 +1,30 @@
+@page
+@model HotelApp.Pages.Apmokejimai.ApmoketiModel
+<h2>Apmokėjimas</h2>
+<form class="form">
+	<label>Data
+		<input type="date" value="2025-12-01" />
+	</label>
+	<label>Suma
+		<input type="number" step="0.01" value="119.98" />
+	</label>
+	<label>Apmokėjimo būsena
+		<select>
+			<option>Apmokėtas</option>
+			<option>Neapmokėtas</option>
+		</select>
+	</label>
+	<label>StripeID
+		<input type="text" value="pi_12345" />
+	</label>
+	<label>SąskaitosKodas
+		<input type="text" value="INV-2025-0001" />
+	</label>
+	<div class="actions">
+		<button class="btn btn-primary" type="button">Apmokėti</button>
+		<a class="btn" asp-page="/Rezervacijos/Index">Atgal</a>
+	</div>
+</form>
+
+
+

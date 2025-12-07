@@ -1,0 +1,72 @@
+@page
+@model HotelApp.Pages.Atsiliepimai.AtaskaitaModel
+<div class="list-header">
+	<h2>Atsiliepimų ataskaita</h2>
+	<div class="actions">
+		<button class="btn btn-primary" type="button" data-open="generate-modal">Generuoti ataskaitą</button>
+	</div>
+</div>
+<div class="card">
+	<h3>Filtravimo kriterijai</h3>
+	<form class="form">
+		<label>Laikotarpis nuo
+			<input type="date" value="2025-01-01" />
+		</label>
+		<label>Laikotarpis iki
+			<input type="date" value="2025-12-31" />
+		</label>
+		<div class="actions">
+			<button class="btn btn-primary" type="button">Taikyti</button>
+		</div>
+	</form>
+</div>
+<div class="card">
+	<h3>Rezultatai</h3>
+	<table class="table">
+		<thead>
+			<tr>
+				<th>Kambarys</th>
+				<th>Vidutinis įvertinimas</th>
+				<th>Teigiamų atsiliepimų %</th>
+				<th>Neigiamų atsiliepimų %</th>
+				<th>Iš viso atsiliepimų</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td>Standartinis</td>
+				<td>4.2 ⭐</td>
+				<td>75%</td>
+				<td>25%</td>
+				<td>12</td>
+			</tr>
+			<tr>
+				<td>Liuksas</td>
+				<td>4.8 ⭐</td>
+				<td>90%</td>
+				<td>10%</td>
+				<td>8</td>
+			</tr>
+			<tr>
+				<td>Šeimyninis</td>
+				<td>4.5 ⭐</td>
+				<td>80%</td>
+				<td>20%</td>
+				<td>15</td>
+			</tr>
+		</tbody>
+	</table>
+</div>
+
+<div id="generate-modal" class="modal hidden">
+	<div class="modal-body">
+		<h3>Generuoti ataskaitą</h3>
+		<p>Ataskaita bus sugeneruota pagal pasirinktus kriterijus.</p>
+		<div class="actions">
+			<button class="btn btn-primary" type="button" data-close="generate-modal">Generuoti</button>
+			<button class="btn" type="button" data-close="generate-modal">Atšaukti</button>
+		</div>
+	</div>
+</div>
+
+

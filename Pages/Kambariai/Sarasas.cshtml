@@ -1,0 +1,75 @@
+@page
+@model HotelApp.Pages.Kambariai.SarasasModel
+<div class="list-header">
+	<h2>Kambarių variantai</h2>
+	<div class="actions">
+		@if (HttpContext.IsDarbuotojas())
+		{
+			<a class="btn btn-primary" asp-page="/Kambariai/Kurti">Pridėti kambarį</a>
+		}
+		<button class="btn" type="button" data-open="filter-modal">Filtruoti</button>
+	</div>
+	</div>
+<div class="room-grid">
+@foreach (var room in Model.Rooms)
+{
+	<div class="room-card">
+		<h3>@room.Name</h3>
+		<p>@room.Description</p>
+		<ul class="room-meta">
+			<li>Tipas: @room.Type</li>
+			<li>Maks. svečių: @room.MaxGuests</li>
+			<li>Kaina už naktį: @room.PricePerNight.ToString("0.00") €</li>
+			<li>@(room.HasBalcony ? "Su balkonu" : "Be balkono")</li>
+			<li>Aukštas: @room.Floor</li>
+			<li>Lovų skaičius: @room.BedCount</li>
+			<li>Plotas: @room.SizeSquareMeters m²</li>
+			<li>@(room.HasSeaView ? "Vaizdas į jūrą" : "Be vaizdo į jūrą")</li>
+			<li>Renovuota: @(room.RenovationDate?.ToString("yyyy-MM-dd") ?? "Nenurodyta")</li>
+		</ul>
+		<div class="actions">
+			<a class="btn btn-primary" asp-page="/Kambariai/Perziura" asp-route-id="@room.KambarysID">Peržiūrėti</a>
+			@if (HttpContext.IsDarbuotojas())
+			{
+				<a class="btn" asp-page="/Kambariai/Redaguoti" asp-route-id="@room.KambarysID">Redaguoti</a>
+				<form method="post" asp-page="/Kambariai/Istrinti" asp-route-id="@room.KambarysID" style="display: inline;" onsubmit="return confirm('Ar tikrai norite ištrinti šį kambarį?');">
+					<button type="submit" class="btn" style="background: #dc2626; color: white;">Ištrinti</button>
+				</form>
+			}
+			else
+			{
+				<a class="btn" asp-page="/Rezervacijos/Uzsakyti">Užsakyti</a>
+			}
+		</div>
+	</div>
+}
+</div>
+
+<div id="filter-modal" class="modal hidden">
+	<div class="modal-body">
+		<h3>Filtruoti kambarius</h3>
+		<form class="form">
+			<label>Kaina min (€)
+				<input type="number" step="0.01" />
+			</label>
+			<label>Kaina max (€)
+				<input type="number" step="0.01" />
+			</label>
+			<label>Kambario tipas
+				<select>
+					<option>Bet koks</option>
+					<option>Vienvietis</option>
+					<option>Dvivietis</option>
+					<option>Liuksas</option>
+					<option>Šeimyninis</option>
+				</select>
+			</label>
+			<div class="actions">
+				<button class="btn btn-primary" type="button" data-close="filter-modal">Taikyti</button>
+				<button class="btn" type="button" data-close="filter-modal">Uždaryti</button>
+			</div>
+		</form>
+	</div>
+</div>
+
+
