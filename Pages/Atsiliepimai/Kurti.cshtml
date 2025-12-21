@@ -1,0 +1,75 @@
+@page
+@model HotelApp.Pages.Atsiliepimai.KurtiModel
+@{
+	ViewData["Title"] = "Kurti atsiliepimą";
+}
+
+<div class="card">
+	<h2>Kurti naują atsiliepimą</h2>
+
+	@if (!string.IsNullOrEmpty(ViewData.ModelState[""]?.Errors.FirstOrDefault()?.ErrorMessage))
+	{
+		<div class="alert alert-error">
+			@ViewData.ModelState[""]?.Errors.FirstOrDefault()?.ErrorMessage
+		</div>
+	}
+
+	<form method="post" class="form">
+		<div asp-validation-summary="ModelOnly" class="alert alert-error"></div>
+
+		<label asp-for="ViewModel.RezervacijaID">
+			Rezervacija
+			<select asp-for="ViewModel.RezervacijaID" required>
+				<option value="">-- Pasirinkite rezervaciją --</option>
+				@foreach (var rezervacija in Model.Rezervacijos)
+				{
+					<option value="@rezervacija.RezervacijaID">
+						@rezervacija.KambarioPavadinimas - 
+						@rezervacija.RezervacijosData.ToString("yyyy-MM-dd")
+						@if (rezervacija.AtvykimoData.HasValue && rezervacija.IsvykimoData.HasValue)
+						{
+							<span>(@rezervacija.AtvykimoData.Value.ToString("yyyy-MM-dd") - @rezervacija.IsvykimoData.Value.ToString("yyyy-MM-dd"))</span>
+						}
+					</option>
+				}
+			</select>
+			<span asp-validation-for="ViewModel.RezervacijaID" class="text-error"></span>
+		</label>
+
+		<label asp-for="ViewModel.SvaraBalas">
+			Švara (1-5)
+			<input type="number" asp-for="ViewModel.SvaraBalas" min="1" max="5" required />
+			<span asp-validation-for="ViewModel.SvaraBalas" class="text-error"></span>
+		</label>
+
+		<label asp-for="ViewModel.AptarnavimasBalas">
+			Aptarnavimas (1-5)
+			<input type="number" asp-for="ViewModel.AptarnavimasBalas" min="1" max="5" required />
+			<span asp-validation-for="ViewModel.AptarnavimasBalas" class="text-error"></span>
+		</label>
+
+		<label asp-for="ViewModel.PatogumaiBalas">
+			Patogumai (1-5)
+			<input type="number" asp-for="ViewModel.PatogumaiBalas" min="1" max="5" required />
+			<span asp-validation-for="ViewModel.PatogumaiBalas" class="text-error"></span>
+		</label>
+
+		<label asp-for="ViewModel.Komentaras">
+			Komentaras
+			<textarea asp-for="ViewModel.Komentaras" rows="5" placeholder="Jūsų komentaras..."></textarea>
+			<span asp-validation-for="ViewModel.Komentaras" class="text-error"></span>
+		</label>
+
+		<label asp-for="ViewModel.Nuotrauka">
+			Nuotraukos URL
+			<input type="url" asp-for="ViewModel.Nuotrauka" placeholder="https://..." />
+			<span asp-validation-for="ViewModel.Nuotrauka" class="text-error"></span>
+		</label>
+
+		<div class="actions">
+			<button type="submit" class="btn btn-primary">Išsaugoti atsiliepimą</button>
+			<a class="btn" asp-page="/Kambariai/Sarasas">Atšaukti</a>
+		</div>
+	</form>
+</div>
+

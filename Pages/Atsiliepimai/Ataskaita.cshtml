@@ -2,71 +2,104 @@
 @model HotelApp.Pages.Atsiliepimai.AtaskaitaModel
 <div class="list-header">
 	<h2>Atsiliepimų ataskaita</h2>
-	<div class="actions">
-		<button class="btn btn-primary" type="button" data-open="generate-modal">Generuoti ataskaitą</button>
-	</div>
 </div>
 <div class="card">
 	<h3>Filtravimo kriterijai</h3>
-	<form class="form">
+	<form method="get" class="form">
 		<label>Laikotarpis nuo
-			<input type="date" value="2025-01-01" />
+			<input type="date" name="nuo" value="@Model.ViewModel.Nuo?.ToString("yyyy-MM-dd")" />
 		</label>
 		<label>Laikotarpis iki
-			<input type="date" value="2025-12-31" />
+			<input type="date" name="iki" value="@Model.ViewModel.Iki?.ToString("yyyy-MM-dd")" />
 		</label>
 		<div class="actions">
-			<button class="btn btn-primary" type="button">Taikyti</button>
+			<button class="btn btn-primary" type="submit">Taikyti</button>
+			<a href="/Atsiliepimai/Ataskaita" class="btn">Išvalyti</a>
 		</div>
 	</form>
 </div>
-<div class="card">
-	<h3>Rezultatai</h3>
-	<table class="table">
-		<thead>
-			<tr>
-				<th>Kambarys</th>
-				<th>Vidutinis įvertinimas</th>
-				<th>Teigiamų atsiliepimų %</th>
-				<th>Neigiamų atsiliepimų %</th>
-				<th>Iš viso atsiliepimų</th>
-			</tr>
-		</thead>
-		<tbody>
-			<tr>
-				<td>Standartinis</td>
-				<td>4.2 ⭐</td>
-				<td>75%</td>
-				<td>25%</td>
-				<td>12</td>
-			</tr>
-			<tr>
-				<td>Liuksas</td>
-				<td>4.8 ⭐</td>
-				<td>90%</td>
-				<td>10%</td>
-				<td>8</td>
-			</tr>
-			<tr>
-				<td>Šeimyninis</td>
-				<td>4.5 ⭐</td>
-				<td>80%</td>
-				<td>20%</td>
-				<td>15</td>
-			</tr>
-		</tbody>
-	</table>
-</div>
 
-<div id="generate-modal" class="modal hidden">
-	<div class="modal-body">
-		<h3>Generuoti ataskaitą</h3>
-		<p>Ataskaita bus sugeneruota pagal pasirinktus kriterijus.</p>
-		<div class="actions">
-			<button class="btn btn-primary" type="button" data-close="generate-modal">Generuoti</button>
-			<button class="btn" type="button" data-close="generate-modal">Atšaukti</button>
+@if (Model.ViewModel.Grupes.Any())
+{
+	<div class="card">
+		<h3>Ataskaita</h3>
+		@if (Model.ViewModel.Nuo.HasValue || Model.ViewModel.Iki.HasValue)
+		{
+			<p><strong>Pritaikyti apribojimai:</strong>
+				@if (Model.ViewModel.Nuo.HasValue)
+				{
+					<span>Nuo: @Model.ViewModel.Nuo.Value.ToString("yyyy-MM-dd")</span>
+				}
+				@if (Model.ViewModel.Iki.HasValue)
+				{
+					<span>Iki: @Model.ViewModel.Iki.Value.ToString("yyyy-MM-dd")</span>
+				}
+			</p>
+		}
+
+		@foreach (var grupe in Model.ViewModel.Grupes)
+		{
+			<div style="margin-bottom: 2rem;">
+				<h4>@grupe.KambarioTipas</h4>
+				<table class="table">
+					<thead>
+						<tr>
+							<th>Kambario pavadinimas</th>
+							<th>Kaina per parą</th>
+							<th>Vidutinis įvertinimas</th>
+							<th>Atsiliepimų skaičius</th>
+							<th>Įvertinimų skaičius</th>
+						</tr>
+					</thead>
+					<tbody>
+						@foreach (var eilute in grupe.Eilutes)
+						{
+							<tr>
+								<td>@eilute.KambarioPavadinimas</td>
+								<td>@eilute.KainaParai.ToString("F2") €</td>
+								<td>@(eilute.VidutinisIvertinimas > 0 ? eilute.VidutinisIvertinimas.ToString("F2") : "-")</td>
+								<td>@eilute.AtsiliepimuSkaicius</td>
+								<td>@eilute.IvertinimuSkaicius</td>
+							</tr>
+						}
+						<tr style="background-color: #f0f0f0; font-weight: bold;">
+							<td>@grupe.GrupesSuma.KambarioPavadinimas</td>
+							<td>@grupe.GrupesSuma.KainaParai.ToString("F2") €</td>
+							<td>@(grupe.GrupesSuma.VidutinisIvertinimas > 0 ? grupe.GrupesSuma.VidutinisIvertinimas.ToString("F2") : "-")</td>
+							<td>@grupe.GrupesSuma.AtsiliepimuSkaicius</td>
+							<td>@grupe.GrupesSuma.IvertinimuSkaicius</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		}
+
+		<div style="margin-top: 2rem;">
+			<h4>Iš viso:</h4>
+			<table class="table">
+				<thead>
+					<tr>
+						<th>Bendras vidutinis įvertinimas</th>
+						<th>Bendras atsiliepimų skaičius</th>
+						<th>Bendras įvertinimų skaičius</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr style="background-color: #e0e0ff; font-weight: bold;">
+						<td>@(Model.ViewModel.BendrasRezultatas.BendrasVidutinisIvertinimas > 0 ? Model.ViewModel.BendrasRezultatas.BendrasVidutinisIvertinimas.ToString("F2") : "-")</td>
+						<td>@Model.ViewModel.BendrasRezultatas.BendrasAtsiliepimuSkaicius</td>
+						<td>@Model.ViewModel.BendrasRezultatas.BendrasIvertinimuSkaicius</td>
+					</tr>
+				</tbody>
+			</table>
 		</div>
 	</div>
-</div>
+}
+else
+{
+	<div class="card">
+		<p>Duomenų nėra. Pasirinkite kitus filtravimo kriterijus arba patikrinkite, ar duomenų bazėje yra duomenų.</p>
+	</div>
+}
 
 
