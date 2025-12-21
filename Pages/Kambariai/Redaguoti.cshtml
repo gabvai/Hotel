@@ -47,8 +47,8 @@ else
 			<input type="number" asp-for="Aukstas" min="1" required />
 			<span asp-validation-for="Aukstas" class="text-danger"></span>
 		</label>
-		<label>
-			<input type="checkbox" asp-for="YraBalkonas" /> Balkonas
+		<label style="display: flex; align-items: center; gap: 8px;">
+			<input type="checkbox" asp-for="YraBalkonas" style="width: auto; margin: 0;" /> Balkonas
 		</label>
 		<label>Būsena
 			<select asp-for="Busena" required>
@@ -57,12 +57,53 @@ else
 			</select>
 			<span asp-validation-for="Busena" class="text-danger"></span>
 		</label>
+		<label>Esamos nuotraukos
+			@if (Model.EsamosNuotraukos.Any())
+			{
+				<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin: 8px 0;">
+					@foreach (var nuotrauka in Model.EsamosNuotraukos)
+					{
+						<div style="position: relative;">
+							<img src="@nuotrauka.Url" alt="@nuotrauka.Pavadinimas" style="width: 100%; height: 120px; object-fit: cover; border-radius: 4px;" />
+						</div>
+					}
+				</div>
+			}
+			else
+			{
+				<p style="color: var(--c-muted); font-size: 14px;">Nėra nuotraukų</p>
+			}
+		</label>
+		<label>Pridėti naujas nuotraukas (URL)
+			<div id="photo-inputs" style="display: flex; flex-direction: column; gap: 8px;">
+				<input type="url" name="NuotraukuUrl[0]" placeholder="https://example.com/photo.jpg" style="width: 100%; padding: 10px; border: 1px solid rgba(0,0,0,.15); border-radius: 6px;" />
+			</div>
+			<button type="button" class="btn btn-small" onclick="addPhotoInput()" style="margin-top: 8px;">+ Pridėti nuotrauką</button>
+			<small style="color: var(--c-muted); font-size: 12px; margin-top: 4px; display: block;">Galite pridėti kelias nuotraukas. Pirmoji nuotrauka bus rodoma kaip pagrindinė.</small>
+		</label>
 		<div class="actions">
 			<button class="btn btn-primary" type="submit">Išsaugoti</button>
 			<a class="btn" asp-page="/Kambariai/Sarasas">Atgal</a>
 		</div>
 	</form>
 }
+
+<script>
+	let photoIndex = 1;
+	function addPhotoInput() {
+		const container = document.getElementById('photo-inputs');
+		const input = document.createElement('input');
+		input.type = 'url';
+		input.name = `NuotraukuUrl[${photoIndex}]`;
+		input.placeholder = 'https://example.com/photo.jpg';
+		input.style.width = '100%';
+		input.style.padding = '10px';
+		input.style.border = '1px solid rgba(0,0,0,.15)';
+		input.style.borderRadius = '6px';
+		container.appendChild(input);
+		photoIndex++;
+	}
+</script>
 
 
 

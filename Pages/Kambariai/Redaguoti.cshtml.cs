@@ -1,3 +1,4 @@
+using HotelApp.Domain.Photos;
 using HotelApp.Domain.Rooms;
 using HotelApp.Infrastructure.Authorization;
 using HotelApp.Infrastructure.Data;
@@ -18,6 +19,7 @@ public sealed class RedaguotiModel : PageModel
 		_context = context;
 	}
 
+	[BindProperty]
 	public int RoomId { get; set; }
 	public Room? Room { get; set; }
 	public List<SelectListItem> RoomTypes { get; set; } = new();
@@ -55,6 +57,11 @@ public sealed class RedaguotiModel : PageModel
 	[Required]
 	public string Busena { get; set; } = "Laisvas";
 
+	[BindProperty]
+	public List<string> NuotraukuUrl { get; set; } = new();
+
+	public List<Photo> EsamosNuotraukos { get; set; } = new();
+
 	public string? ErrorMessage { get; set; }
 	public string? SuccessMessage { get; set; }
 
@@ -73,6 +80,7 @@ public sealed class RedaguotiModel : PageModel
 		RoomId = id.Value;
 		Room = await _context.Kambariai
 			.Include(r => r.Tipas)
+			.Include(r => r.Nuotraukos)
 			.FirstOrDefaultAsync(r => r.KambarysID == id);
 
 		if (Room == null)
@@ -88,6 +96,7 @@ public sealed class RedaguotiModel : PageModel
 		Aukstas = Room.Aukstas;
 		YraBalkonas = Room.YraBalkonas;
 		Busena = Room.Busena;
+		EsamosNuotraukos = Room.Nuotraukos.ToList();
 
 		await LoadRoomTypesAsync();
 		return Page();
@@ -100,9 +109,18 @@ public sealed class RedaguotiModel : PageModel
 			return RedirectToPage("/Index");
 		}
 
+		if (RoomId == 0)
+		{
+			return NotFound();
+		}
+
 		if (!ModelState.IsValid)
 		{
-			Room = await _context.Kambariai.FindAsync(RoomId);
+			Room = await _context.Kambariai
+				.Include(r => r.Tipas)
+				.Include(r => r.Nuotraukos)
+				.FirstOrDefaultAsync(r => r.KambarysID == RoomId);
+			EsamosNuotraukos = Room?.Nuotraukos.ToList() ?? new();
 			await LoadRoomTypesAsync();
 			return Page();
 		}
@@ -123,6 +141,26 @@ public sealed class RedaguotiModel : PageModel
 		Room.Busena = Busena;
 
 		await _context.SaveChangesAsync();
+
+		if (NuotraukuUrl != null && NuotraukuUrl.Any())
+		{
+			foreach (var url in NuotraukuUrl.Where(u => !string.IsNullOrWhiteSpace(u)))
+			{
+				var photo = new Photo
+				{
+					KambarysID = RoomId,
+					Url = url.Trim()
+				};
+				_context.Nuotraukos.Add(photo);
+			}
+			await _context.SaveChangesAsync();
+		}
+
+		Room = await _context.Kambariai
+			.Include(r => r.Tipas)
+			.Include(r => r.Nuotraukos)
+			.FirstOrDefaultAsync(r => r.KambarysID == RoomId);
+		EsamosNuotraukos = Room?.Nuotraukos.ToList() ?? new();
 
 		SuccessMessage = "Kambarys sėkmingai atnaujintas!";
 		await LoadRoomTypesAsync();

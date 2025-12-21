@@ -9,15 +9,36 @@
 else
 {
 	<div class="card">
-		<h3>@Model.Room.Name</h3>
-		<p>@Model.Room.Description</p>
+		<h3>@Model.Room.Pavadinimas</h3>
+		@if (Model.Room.Nuotraukos != null && Model.Room.Nuotraukos.Any(n => !string.IsNullOrWhiteSpace(n.Url)))
+		{
+			<div class="room-photos-grid">
+				@foreach (var nuotrauka in Model.Room.Nuotraukos.Where(n => !string.IsNullOrWhiteSpace(n.Url)))
+				{
+					<div class="room-photo-item">
+						<img src="@nuotrauka.Url" alt="@(nuotrauka.Pavadinimas ?? "Kambario nuotrauka")" class="room-photo-img" loading="lazy" />
+						@if (!string.IsNullOrWhiteSpace(nuotrauka.Pavadinimas))
+						{
+							<p class="room-photo-caption">@nuotrauka.Pavadinimas</p>
+						}
+					</div>
+				}
+			</div>
+		}
+		else
+		{
+			<div class="no-photos-placeholder">
+				<div class="no-photos-icon">📷</div>
+				<p>Nuotraukų nėra</p>
+			</div>
+		}
+		<p>@Model.Room.Aprasymas</p>
 		<ul class="room-meta">
-			<li>Tipas: @Model.Room.Type</li>
-			<li>Maks. svečių: @Model.Room.MaxGuests</li>
-			<li>Kaina už naktį: @Model.Room.PricePerNight.ToString("0.00") €</li>
-			<li>@(Model.Room.HasBalcony ? "Su balkonu" : "Be balkono")</li>
-			<li>Aukštas: @Model.Room.Floor</li>
-			<li>Vietų skaičius: @Model.Room.VietuSkaicius</li>
+			<li>Tipas: @Model.Room.Tipas?.Pavadinimas</li>
+			<li>Maks. svečių: @Model.Room.VietuSkaicius</li>
+			<li>Kaina už naktį: @Model.Room.KainaParai.ToString("0.00") €</li>
+			<li>@(Model.Room.YraBalkonas ? "Su balkonu" : "Be balkono")</li>
+			<li>Aukštas: @Model.Room.Aukstas</li>
 			<li>Būsena: @Model.Room.Busena</li>
 		</ul>
 	<h3>Atsiliepimai</h3>

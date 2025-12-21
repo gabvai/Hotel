@@ -1,20 +1,38 @@
 @page
 @model IndexModel
-<section class="hero">
-	<h1>Sveiki atvykę</h1>
-	@if (Model.IsLoggedIn)
-	{
-		<p>Sveiki, @Model.UserName!</p>
-		<p>Jūs sėkmingai prisijungėte.</p>
-	}
-	else
-	{
-		<p>Pasirinkite veiksmą</p>
-		<div class="actions">
-			<a class="btn" asp-page="/Paskyros/Registracija">Registracija</a>
-			<a class="btn btn-primary" asp-page="/Paskyros/Prisijungti">Prisijungti</a>
+<div class="hero-section">
+	<div class="hero-content">
+		<div class="hero-text">
+			<div class="ornament-top"></div>
+			<h1 class="hero-title">Sveiki atvykę</h1>
+			<div class="ornament-divider"></div>
+			@if (Model.IsLoggedIn)
+			{
+				<p class="hero-subtitle">Sveiki, @Model.UserName!</p>
+				<p>Jūs sėkmingai prisijungėte.</p>
+			}
+			else
+			{
+				<p class="hero-subtitle">Prabangus poilsis laukia jūsų</p>
+				<p class="hero-description">Atraskite idealų kambarį savo kelionei</p>
+				<div class="actions">
+					<a class="btn btn-secondary" asp-page="/Paskyros/Registracija">Registracija</a>
+					<a class="btn btn-primary" asp-page="/Paskyros/Prisijungti">Prisijungti</a>
+				</div>
+			}
+			<div class="ornament-bottom"></div>
 		</div>
-	}
-</section>
+		<div class="hero-images">
+			<div class="hero-image-wrapper">
+				<img src="https://images.pexels.com/photos/3215519/pexels-photo-3215519.jpeg" alt="Luxury Hotel Room" class="hero-image hero-image-1" />
+				<div class="image-overlay"></div>
+			</div>
+			<div class="hero-image-wrapper">
+				<img src="https://images.pexels.com/photos/7882128/pexels-photo-7882128.jpeg" alt="Hotel Interior" class="hero-image hero-image-2" />
+				<div class="image-overlay"></div>
+			</div>
+		</div>
+	</div>
+</div>
 
 

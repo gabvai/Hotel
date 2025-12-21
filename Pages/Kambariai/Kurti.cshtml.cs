@@ -1,3 +1,4 @@
+using HotelApp.Domain.Photos;
 using HotelApp.Domain.Rooms;
 using HotelApp.Infrastructure.Authorization;
 using HotelApp.Infrastructure.Data;
@@ -53,6 +54,9 @@ public sealed class KurtiModel : PageModel
 	[Required]
 	public string Busena { get; set; } = "Laisvas";
 
+	[BindProperty]
+	public List<string> NuotraukuUrl { get; set; } = new();
+
 	public string? ErrorMessage { get; set; }
 	public string? SuccessMessage { get; set; }
 
@@ -94,6 +98,20 @@ public sealed class KurtiModel : PageModel
 
 		_context.Kambariai.Add(room);
 		await _context.SaveChangesAsync();
+
+		if (NuotraukuUrl != null && NuotraukuUrl.Any())
+		{
+			foreach (var url in NuotraukuUrl.Where(u => !string.IsNullOrWhiteSpace(u)))
+			{
+				var photo = new Photo
+				{
+					KambarysID = room.KambarysID,
+					Url = url.Trim()
+				};
+				_context.Nuotraukos.Add(photo);
+			}
+			await _context.SaveChangesAsync();
+		}
 
 		SuccessMessage = "Kambarys sėkmingai sukurtas!";
 		

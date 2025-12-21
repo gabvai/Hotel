@@ -1,15 +1,19 @@
 @page
 @model HotelApp.Pages.Paskyros.RegistracijaModel
-<h2>Registracija</h2>
-@if (!string.IsNullOrEmpty(Model.ErrorMessage))
-{
-	<div class="alert alert-error">@Model.ErrorMessage</div>
-}
-@if (!string.IsNullOrEmpty(Model.SuccessMessage))
-{
-	<div class="alert alert-success">@Model.SuccessMessage</div>
-}
-<form method="post" class="form">
+<div class="auth-page">
+	<div class="auth-container">
+		<div class="ornament-top"></div>
+		<h2 class="auth-title">Registracija</h2>
+		<div class="ornament-divider"></div>
+		@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+		{
+			<div class="alert alert-error">@Model.ErrorMessage</div>
+		}
+		@if (!string.IsNullOrEmpty(Model.SuccessMessage))
+		{
+			<div class="alert alert-success">@Model.SuccessMessage</div>
+		}
+		<form method="post" class="form auth-form">
 	<label>Vardas
 		<input type="text" asp-for="Vardas" placeholder="vardas" required />
 		<span asp-validation-for="Vardas" class="text-danger"></span>
@@ -38,11 +42,14 @@
 		</select>
 		<span asp-validation-for="NaudotojoTipas" class="text-danger"></span>
 	</label>
-	<div class="actions">
-		<button class="btn btn-primary" type="submit">Registruotis</button>
-		<a class="btn" asp-page="/Index">Atgal</a>
+		<div class="actions">
+			<button class="btn btn-primary" type="submit">Registruotis</button>
+			<a class="btn btn-secondary" asp-page="/Index">Atgal</a>
+		</div>
+		</form>
+		<div class="ornament-bottom"></div>
 	</div>
-</form>
+</div>
 
 
 

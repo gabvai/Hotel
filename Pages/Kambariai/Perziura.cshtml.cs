@@ -30,6 +30,7 @@ public sealed class PerziuraModel : PageModel
 		RoomId = id.Value;
 		Room = await _context.Kambariai
 			.Include(r => r.Tipas)
+			.Include(r => r.Nuotraukos)
 			.FirstOrDefaultAsync(r => r.KambarysID == id);
 
 		if (Room == null)
